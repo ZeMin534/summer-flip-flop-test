@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待办事项应用</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 100%;
+      padding: 30px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #999;
+      font-size: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #todoInput {
+      flex: 1;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    #todoInput:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .btn-add {
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-add:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-add:active {
+      transform: translateY(0);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 12px;
+      border: 2px solid #e0e0e0;
+      background: #fff;
+      color: #666;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s;
+    }
+
+    .filter-btn.active {
+      background: #667eea;
+      color: #fff;
+      border-color: #667eea;
+    }
+
+    .stats {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .stat {
+      flex: 1;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    .todo-list {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: all 0.3s;
+    }
+
+    .todo-item:hover {
+      background: #f0f0f0;
+      transform: translateX(5px);
+    }
+
+    .todo-item.completed {
+      opacity: 0.6;
+    }
+
+    .todo-item.completed .todo-text {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      margin-right: 15px;
+      cursor: pointer;
+    }
+
+    .todo-content {
+      flex: 1;
+    }
+
+    .todo-text {
+      color: #333;
+      font-size: 14px;
+      word-break: break-all;
+    }
+
+    .todo-date {
+      font-size: 12px;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    .priority {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 10px;
+    }
+
+    .priority.high {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .priority.medium {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .priority.low {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .btn-delete {
+      padding: 6px 10px;
+      background: #ff6b6b;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.3s;
+    }
+
+    .btn-delete:hover {
+      background: #ee5a52;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+    }
+
+    .clear-all {
+      width: 100%;
+      padding: 10px;
+      background: #f5f5f5;
+      color: #999;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-top: 15px;
+      transition: all 0.3s;
+    }
+
+    .clear-all:hover {
+      background: #ffe0e0;
+      color: #ff6b6b;
+    }
+
+    .clear-all:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .filters {
+        flex-direction: column;
+      }
+
+      .filter-btn {
+        width: 100%;
+      }
+    }
+
+    .todo-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .todo-list::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .todo-list::-webkit-scrollbar-thumb {
+      background: #667eea;
+      border-radius: 10px;
+    }
+
+    .todo-list::-webkit-scrollbar-thumb:hover {
+      background: #764ba2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>✅ 待办事项</h1>
+      <p>记录并管理你的任务</p>
+    </div>
+
+    <div class="input-group">
+      <input 
+        type="text" 
+        id="todoInput" 
+        placeholder="输入新任务... 按 Enter 添加"
+        autocomplete="off"
+      />
+      <button class="btn-add" onclick="addTodo()">添加</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value" id="totalCount">0</div>
+        <div class="stat-label">总计</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="completedCount">0</div>
+        <div class="stat-label">已完成</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="remainingCount">0</div>
+        <div class="stat-label">未完成</div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterTodos('all')">全部</button>
+      <button class="filter-btn" onclick="filterTodos('active')">未完成</button>
+      <button class="filter-btn" onclick="filterTodos('completed')">已完成</button>
+      <button class="filter-btn" onclick="filterTodos('high')">高优先级</button>
+    </div>
+
+    <div class="todo-list" id="todoList"></div>
+
+    <button class="clear-all" id="clearBtn" onclick="clearCompleted()" disabled>
+      清空已完成
+    </button>
+  </div>
+
+  <script>
+    // 初始化
+    let todos = JSON.parse(localStorage.getItem('todos')) || [];
+    let currentFilter = 'all';
+
+    // 添加待办事项
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+
+      if (!text) {
+        alert('请输入任务内容');
+        return;
+      }
+
+      const todo = {
+        id: Date.now(),
+        text: text,
+        completed: false,
+        priority: 'medium',
+        createdAt: new Date().toLocaleString('zh-CN')
+      };
+
+      todos.unshift(todo);
+      saveTodos();
+      input.value = '';
+      input.focus();
+      renderTodos();
+    }
+
+    // 删除待办事项
+    function deleteTodo(id) {
+      todos = todos.filter(todo => todo.id !== id);
+      saveTodos();
+      renderTodos();
+    }
+
+    // 切换完成状态
+    function toggleTodo(id) {
+      const todo = todos.find(t => t.id === id);
+      if (todo) {
+        todo.completed = !todo.completed;
+        saveTodos();
+        renderTodos();
+      }
+    }
+
+    // 渲染待办事项
+    function renderTodos() {
+      const todoList = document.getElementById('todoList');
+      let filteredTodos = todos;
+
+      if (currentFilter === 'active') {
+        filteredTodos = todos.filter(t => !t.completed);
+      } else if (currentFilter === 'completed') {
+        filteredTodos = todos.filter(t => t.completed);
+      } else if (currentFilter === 'high') {
+        filteredTodos = todos.filter(t => t.priority === 'high');
+      }
+
+      if (filteredTodos.length === 0) {
+        todoList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <p>${currentFilter === 'all' ? '没有待办事项，开始添加一个吧！' : '没有匹配的任务'}</p>
+          </div>
+        `;
+      } else {
+        todoList.innerHTML = filteredTodos.map(todo => `
+          <div class="todo-item ${todo.completed ? 'completed' : ''}">
+            <input 
+              type="checkbox" 
+              class="checkbox" 
+              ${todo.completed ? 'checked' : ''}
+              onchange="toggleTodo(${todo.id})"
+            />
+            <div class="todo-content">
+              <div>
+                <span class="priority ${todo.priority}">${getPriorityLabel(todo.priority)}</span>
+                <span class="todo-text">${escapeHtml(todo.text)}</span>
+              </div>
+              <div class="todo-date">📅 ${todo.createdAt}</div>
+            </div>
+            <button class="btn-delete" onclick="deleteTodo(${todo.id})">删除</button>
+          </div>
+        `).join('');
+      }
+
+      updateStats();
+    }
+
+    // 更新统计信息
+    function updateStats() {
+      const total = todos.length;
+      const completed = todos.filter(t => t.completed).length;
+      const remaining = total - completed;
+
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('completedCount').textContent = completed;
+      document.getElementById('remainingCount').textContent = remaining;
+
+      document.getElementById('clearBtn').disabled = completed === 0;
+    }
+
+    // 过滤待办事项
+    function filterTodos(filter) {
+      currentFilter = filter;
+      
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      renderTodos();
+    }
+
+    // 清空已完成的待办事项
+    function clearCompleted() {
+      if (confirm('确定要删除所有已完成的任务吗？')) {
+        todos = todos.filter(t => !t.completed);
+        saveTodos();
+        renderTodos();
+      }
+    }
+
+    // 保存到本地存储
+    function saveTodos() {
+      localStorage.setItem('todos', JSON.stringify(todos));
+    }
+
+    // 获取优先级标签
+    function getPriorityLabel(priority) {
+      const labels = {
+        'high': '🔴 高',
+        'medium': '🟡 中',
+        'low': '🟢 低'
+      };
+      return labels[priority] || '🟡 中';
+    }
+
+    // 转义HTML特殊字符
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // 回车键添加待办事项
+    document.getElementById('todoInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        addTodo();
+      }
+    });
+
+    // 初始化渲染
+    renderTodos();
+  </script>
+</body>
+</html>
