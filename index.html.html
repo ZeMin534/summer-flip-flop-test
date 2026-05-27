@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>罗敷夏日拖鞋人格测试</title>
+  <style>
+    :root {
+      --brand: #ff7a59;
+      --brand-dark: #e85f3f;
+      --cream: #fff8ef;
+      --ink: #2d2a26;
+      --muted: #766f68;
+      --card: rgba(255, 255, 255, 0.92);
+      --line: rgba(45, 42, 38, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 193, 128, 0.42), transparent 28rem),
+        radial-gradient(circle at bottom right, rgba(255, 122, 89, 0.28), transparent 24rem),
+        linear-gradient(180deg, #fff8ef 0%, #fff0df 100%);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,250,244,.82));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 30px 22px;
+      box-shadow: 0 18px 50px rgba(120, 64, 34, 0.12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 999px;
+      background: rgba(255, 122, 89, 0.13);
+      z-index: 0;
+    }
+
+    .hero::before {
+      right: -36px;
+      top: -36px;
+    }
+
+    .hero::after {
+      left: -42px;
+      bottom: -42px;
+      background: rgba(255, 185, 104, 0.18);
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fff2e8;
+      color: var(--brand-dark);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 8vw, 44px);
+      line-height: 1.08;
+      margin: 0 0 14px;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin: 0 auto 22px;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-emoji {
+      font-size: 48px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: 0;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(255, 122, 89, 0.28);
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--brand-dark);
+      box-shadow: 0 14px 26px rgba(255, 122, 89, 0.34);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .btn-row {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      justify-items: center;
+    }
+
+    .quiz {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .progress-wrap {
+      margin: 20px 0 14px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 12px;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffb15c, var(--brand));
+      transition: width .3s ease;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(120, 64, 34, 0.10);
+    }
+
+    .question-num {
+      color: var(--brand-dark);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .question {
+      font-size: 22px;
+      line-height: 1.35;
+      margin: 0 0 18px;
+      font-weight: 900;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px 16px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: transform .14s ease, border .14s ease, background .14s ease;
+    }
+
+    .option:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 122, 89, 0.55);
+      background: #fff8f3;
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .result-card {
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7ef 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: 0 18px 50px rgba(120, 64, 34, 0.12);
+    }
+
+    .result-emoji {
+      font-size: 56px;
+      margin-bottom: 12px;
+    }
+
+    .result-type {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+    }
+
+    .result-desc {
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0 auto 18px;
+      max-width: 560px;
+    }
+
+    .product {
+      text-align: left;
+      border-radius: 22px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      margin: 18px 0;
+    }
+
+    .product h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .product p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .share-box {
+      text-align: left;
+      background: #fff4ea;
+      border: 1px dashed rgba(255, 122, 89, 0.45);
+      border-radius: 18px;
+      padding: 15px;
+      color: #5b4034;
+      line-height: 1.7;
+      font-size: 14px;
+      margin-top: 14px;
+      white-space: pre-line;
+    }
+
+    .footer-note {
+      margin: 20px auto 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(45, 42, 38, .92);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 620px) {
+      .btn-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 520px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-row .btn {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" id="startScreen">
+      <div class="hero-emoji">🩴🌞</div>
+      <div class="tag">罗敷新品互动测试</div>
+      <h1>测一测你的<br />夏日拖鞋人格</h1>
+      <p class="lead">
+        夏天的松弛感，也许就藏在一双轻松好穿的人字拖里。完成 5 道小题，看看哪一种罗敷夏日人字拖最懂你。
+      </p>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+      <p class="footer-note">适合嵌入公众号推文、活动落地页或通过链接转发。</p>
+    </section>
+
+    <section class="quiz" id="quizScreen">
+      <div class="progress-wrap">
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="card">
+        <div class="question-num" id="questionNum"></div>
+        <h2 class="question" id="questionText"></h2>
+        <div class="options" id="options"></div>
+      </div>
+    </section>
+
+    <section class="result" id="resultScreen">
+      <div class="result-card">
+        <div class="result-emoji" id="resultEmoji"></div>
+        <div class="tag">你的测试结果</div>
+        <h2 class="result-type" id="resultType"></h2>
+        <p class="result-desc" id="resultDesc"></p>
+
+        <div class="product">
+          <h3 id="productTitle"></h3>
+          <p id="productDesc"></p>
+        </div>
+
+        <div class="share-box" id="shareText"></div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="copyShareText()">复制结果文案</button>
+          <button class="btn secondary" onclick="restartQuiz()">重新测试</button>
+        </div>
+      </div>
+      <p class="footer-note">
+        公众号互动建议：邀请用户在评论区留下测试结果 + 最想穿罗敷人字拖去的地方，抽取新品体验官。
+      </p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const questions = [
+      {
+        text: "夏天你最想把人字拖穿去哪里？",
+        options: [
+          { label: "海边、泳池、度假酒店", type: "A" },
+          { label: "楼下便利店、咖啡店、散步路线", type: "B" },
+          { label: "家里、阳台、浴室门口", type: "C" },
+          { label: "旅行箱里，随时换上", type: "D" }
+        ]
+      },
+      {
+        text: "你理想中的人字拖关键词是？",
+        options: [
+          { label: "好看上镜，随手一拍就有氛围", type: "A" },
+          { label: "轻便百搭，怎么穿都不费力", type: "B" },
+          { label: "柔软舒服，踩上去就放松", type: "C" },
+          { label: "防滑耐穿，旅行出门也安心", type: "D" }
+        ]
+      },
+      {
+        text: "你的夏日穿搭更偏向哪一种？",
+        options: [
+          { label: "连衣裙、草帽、度假风", type: "A" },
+          { label: "T 恤短裤、城市松弛风", type: "B" },
+          { label: "居家套装、睡衣风、舒服第一", type: "C" },
+          { label: "运动短裤、旅行机能风", type: "D" }
+        ]
+      },
+      {
+        text: "你最想拥有哪种夏日小确幸？",
+        options: [
+          { label: "在海边拍一组好看的照片", type: "A" },
+          { label: "下班后慢悠悠散步回家", type: "B" },
+          { label: "洗完澡踩上软软的拖鞋", type: "C" },
+          { label: "旅行时少带一双鞋也够用", type: "D" }
+        ]
+      },
+      {
+        text: "朋友眼中的你更像？",
+        options: [
+          { label: "氛围感担当", type: "A" },
+          { label: "随性自在派", type: "B" },
+          { label: "舒服至上派", type: "C" },
+          { label: "实用主义派", type: "D" }
+        ]
+      }
+    ];
+
+    const results = {
+      A: {
+        emoji: "🌊",
+        type: "海风氛围型",
+        desc: "你天生适合夏日出片。海边、泳池、露台、度假酒店，都是你的松弛感舞台。你需要的人字拖不只是好穿，还要能轻松融入造型。",
+        productTitle: "推荐：罗敷人字拖新品 · 度假氛围款",
+        productDesc: "适合搭配裙装、短裤、泳衣和度假穿搭，轻松制造夏日照片里的氛围感。"
+      },
+      B: {
+        emoji: "☕",
+        type: "城市散步型",
+        desc: "你的夏天不一定要远行，楼下散步、买杯冰饮、下班回家的那段路，也能拥有刚刚好的松弛感。",
+        productTitle: "推荐：罗敷人字拖新品 · 日常百搭款",
+        productDesc: "轻便、好搭、不挑场景，适合城市通勤后的放松时刻和日常随性出门。"
+      },
+      C: {
+        emoji: "🛁",
+        type: "居家治愈型",
+        desc: "你很懂得照顾自己的脚感。对你来说，夏天最舒服的瞬间，是洗完澡、回到家、踩上一双柔软安心的人字拖。",
+        productTitle: "推荐：罗敷人字拖新品 · 舒适居家款",
+        productDesc: "适合居家、浴室、阳台和宿舍场景，主打柔软脚感与轻松穿脱。"
+      },
+      D: {
+        emoji: "🧳",
+        type: "旅行轻装型",
+        desc: "你喜欢把生活过得高效又自在。出门旅行时，你需要一双轻、耐穿、好打理的人字拖，随时切换放松模式。",
+        productTitle: "推荐：罗敷人字拖新品 · 旅行轻装款",
+        productDesc: "适合放进行李箱，覆盖酒店、泳池、短途旅行和户外轻休闲场景。"
+      }
+    };
+
+    let currentQuestion = 0;
+    const scores = { A: 0, B: 0, C: 0, D: 0 };
+    let finalType = "A";
+
+    function startQuiz() {
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("quizScreen").style.display = "block";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("questionNum").textContent = `第 ${currentQuestion + 1} / ${questions.length} 题`;
+      document.getElementById("questionText").textContent = q.text;
+      document.getElementById("progress").style.width = `${(currentQuestion / questions.length) * 100}%`;
+
+      const optionsEl = document.getElementById("options");
+      optionsEl.innerHTML = "";
+
+      q.options.forEach((option) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = option.label;
+        btn.onclick = () => chooseOption(option.type);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function chooseOption(type) {
+      scores[type] += 1;
+      currentQuestion += 1;
+
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        document.getElementById("progress").style.width = "100%";
+        setTimeout(showResult, 260);
+      }
+    }
+
+    function showResult() {
+      finalType = Object.keys(scores).sort((a, b) => scores[b] - scores[a])[0];
+      const result = results[finalType];
+
+      document.getElementById("quizScreen").style.display = "none";
+      document.getElementById("resultScreen").style.display = "block";
+
+      document.getElementById("resultEmoji").textContent = result.emoji;
+      document.getElementById("resultType").textContent = result.type;
+      document.getElementById("resultDesc").textContent = result.desc;
+      document.getElementById("productTitle").textContent = result.productTitle;
+      document.getElementById("productDesc").textContent = result.productDesc;
+
+      const share = `我测出来是「${result.type}」！\n${result.desc}\n\n这个夏天，想穿着罗敷人字拖去拥有自己的松弛感。你也来测测你的夏日拖鞋人格吧～`;
+      document.getElementById("shareText").textContent = share;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("result", finalType);
+      history.replaceState(null, "", url.toString());
+    }
+
+    async function copyShareText() {
+      const text = document.getElementById("shareText").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("结果文案已复制");
+      } catch (err) {
+        showToast("复制失败，可长按手动复制");
+      }
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      Object.keys(scores).forEach(k => scores[k] = 0);
+      document.getElementById("resultScreen").style.display = "none";
+      document.getElementById("quizScreen").style.display = "block";
+      const url = new URL(window.location.href);
+      url.searchParams.delete("result");
+      history.replaceState(null, "", url.toString());
+      showQuestion();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function renderResultFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const type = params.get("result");
+      if (type && results[type]) {
+        finalType = type;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("quizScreen").style.display = "none";
+        document.getElementById("resultScreen").style.display = "block";
+
+        const result = results[type];
+        document.getElementById("resultEmoji").textContent = result.emoji;
+        document.getElementById("resultType").textContent = result.type;
+        document.getElementById("resultDesc").textContent = result.desc;
+        document.getElementById("productTitle").textContent = result.productTitle;
+        document.getElementById("productDesc").textContent = result.productDesc;
+        document.getElementById("shareText").textContent =
+          `我测出来是「${result.type}」！\n${result.desc}\n\n这个夏天，想穿着罗敷人字拖去拥有自己的松弛感。你也来测测你的夏日拖鞋人格吧～`;
+      }
+    }
+
+    renderResultFromUrl();
+  </script>
+</body>
+</html>
